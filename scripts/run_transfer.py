@@ -65,9 +65,14 @@ def main() -> None:
 
         # Source reference row
         best_source = max(source_summary["results"], key=lambda r: r["macro_f1"])
+        source_display = {
+            "qevasion_tfidf_lr": "TF-IDF+LR",
+            "qevasion_st_lr": "MiniLM+LR",
+            "qevasion_majority": "多数类",
+        }.get(best_source["name"], best_source["name"])
         table_rows.append(
             {
-                "setting": f"原任务基线（{best_source['name']}）",
+                "setting": f"原任务基线（{source_display}）",
                 "accuracy": best_source["accuracy"],
                 "macro_f1": best_source["macro_f1"],
                 "note": "QEvasion test，三分类",
