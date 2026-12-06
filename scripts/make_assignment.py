@@ -26,7 +26,7 @@ from src.utils import FIG_DIR, METRIC_DIR, ROOT
 
 REPORT_DIR = ROOT / "report"
 REPORT_DIR.mkdir(exist_ok=True)
-GITHUB_URL = "https://github.com/YOUR_USERNAME/qevasion-clarity-transfer"
+GITHUB_URL = "https://github.com/imdecimo/qevasion-clarity-transfer"
 
 
 def load_json(name: str):
@@ -83,11 +83,11 @@ def main() -> None:
             ("课程编号", "15046600"),
             ("课序号", "1"),
             ("课程名称", "自然语言处理"),
-            ("学院", "____________________"),
-            ("专业", "____________________"),
-            ("姓名", "____________________"),
-            ("学号", "____________________"),
-            ("班级", "____________________"),
+            ("学院", "计算机与软件学院"),
+            ("专业", "计算机科学与技术"),
+            ("姓名", "刘翱铭"),
+            ("学号", "2025150052"),
+            ("班级", "01"),
             ("指导教师", "陈俊扬"),
         ],
         footer_lines=["2026 年 12 月"],

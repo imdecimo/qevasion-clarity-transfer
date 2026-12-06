@@ -293,7 +293,7 @@ def main() -> None:
         bold=True,
         color=GOLD,
     )
-    add_textbox(s, 1.25, 5.75, 6.0, 0.4, "汇报人：____________", size=14, color=WHITE)
+    add_textbox(s, 1.25, 5.75, 6.0, 0.4, "汇报人：刘翱铭", size=14, color=WHITE)
     add_textbox(s, 1.25, 6.15, 6.0, 0.4, "2026 年 12 月", size=13, color=RGBColor(0xBF, 0xCB, 0xDC))
     add_textbox(
         s,
