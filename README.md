@@ -1,5 +1,7 @@
 # QEvasion: 对话问答回避检测与跨场景迁移分析
 
+GitHub: <https://github.com/imdecimo/qevasion-clarity-transfer>
+
 自然语言处理课程实验 / 期末大作业 / 课堂展示的完整代码与结果。
 
 ## 任务
