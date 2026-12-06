@@ -1,0 +1,88 @@
+{
+  "fractions": [
+    0.1,
+    0.3,
+    1.0
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "model_params": {
+    "tfidf_C": 0.25,
+    "tfidf_ngram": [
+      1,
+      1
+    ],
+    "st_C": 4.0
+  },
+  "summary": [
+    {
+      "model": "st_lr",
+      "fraction": 0.1,
+      "train_size": 10474,
+      "accuracy_mean": 0.7236561108060284,
+      "accuracy_std": 0.0042313108664557095,
+      "macro_f1_mean": 0.7235515811025343,
+      "macro_f1_std": 0.004288753525307738,
+      "f1_entailment_mean": 0.7284230412266653,
+      "f1_not_entailment_mean": 0.7186801209784032
+    },
+    {
+      "model": "st_lr",
+      "fraction": 0.3,
+      "train_size": 31422,
+      "accuracy_mean": 0.7406187076697784,
+      "accuracy_std": 0.003782533098988092,
+      "macro_f1_mean": 0.7405364009168279,
+      "macro_f1_std": 0.0037574130184896692,
+      "f1_entailment_mean": 0.7450890518983933,
+      "f1_not_entailment_mean": 0.7359837499352628
+    },
+    {
+      "model": "st_lr",
+      "fraction": 1.0,
+      "train_size": 104743,
+      "accuracy_mean": 0.7516016840563792,
+      "accuracy_std": 0.0,
+      "macro_f1_mean": 0.7515116285344895,
+      "macro_f1_std": 0.0,
+      "f1_entailment_mean": 0.7562421411891503,
+      "f1_not_entailment_mean": 0.7467811158798283
+    },
+    {
+      "model": "tfidf_lr",
+      "fraction": 0.1,
+      "train_size": 10474,
+      "accuracy_mean": 0.5871621209347734,
+      "accuracy_std": 0.0005884221588255982,
+      "macro_f1_mean": 0.5870143920399413,
+      "macro_f1_std": 0.0005940315612099322,
+      "f1_entailment_mean": 0.579328386400212,
+      "f1_not_entailment_mean": 0.5947003976796705
+    },
+    {
+      "model": "tfidf_lr",
+      "fraction": 0.3,
+      "train_size": 31422,
+      "accuracy_mean": 0.599121361889072,
+      "accuracy_std": 0.0026964890834076855,
+      "macro_f1_mean": 0.5988426042313052,
+      "macro_f1_std": 0.0027023099360837643,
+      "f1_entailment_mean": 0.5885850929425231,
+      "f1_not_entailment_mean": 0.6091001155200871
+    },
+    {
+      "model": "tfidf_lr",
+      "fraction": 1.0,
+      "train_size": 104743,
+      "accuracy_mean": 0.6168771737140765,
+      "accuracy_std": 0.0,
+      "macro_f1_mean": 0.6168309536527025,
+      "macro_f1_std": 0.0,
+      "f1_entailment_mean": 0.6126226170645938,
+      "f1_not_entailment_mean": 0.6210392902408112
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "qnli_direct_tfidf",
+  "n": 5463,
+  "labels": [
+    "entailment",
+    "not_entailment"
+  ],
+  "accuracy": 0.4973457807065715,
+  "macro_precision": 0.49027091775509135,
+  "macro_recall": 0.49400111685684417,
+  "macro_f1": 0.44196475867150586,
+  "weighted_f1": 0.4438633526866534,
+  "per_class": {
+    "entailment": {
+      "precision": 0.47884615384615387,
+      "recall": 0.1843079200592154,
+      "f1": 0.2661678246926777,
+      "support": 2702
+    },
+    "not_entailment": {
+      "precision": 0.5016956816640289,
+      "recall": 0.803694313654473,
+      "f1": 0.6177616926503341,
+      "support": 2761
+    }
+  },
+  "confusion_matrix": [
+    [
+      498,
+      2204
+    ],
+    [
+      542,
+      2219
+    ]
+  ]
+}

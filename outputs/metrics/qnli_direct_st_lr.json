@@ -1,0 +1,37 @@
+{
+  "name": "qnli_direct_st_lr",
+  "n": 5463,
+  "labels": [
+    "entailment",
+    "not_entailment"
+  ],
+  "accuracy": 0.5678198791872597,
+  "macro_precision": 0.5677563489082986,
+  "macro_recall": 0.5674748687103414,
+  "macro_f1": 0.5671924581320056,
+  "weighted_f1": 0.5673704285274863,
+  "per_class": {
+    "entailment": {
+      "precision": 0.5667841754798276,
+      "recall": 0.5355292376017765,
+      "f1": 0.5507136060894386,
+      "support": 2702
+    },
+    "not_entailment": {
+      "precision": 0.5687285223367697,
+      "recall": 0.5994204998189062,
+      "f1": 0.5836713101745724,
+      "support": 2761
+    }
+  },
+  "confusion_matrix": [
+    [
+      1447,
+      1255
+    ],
+    [
+      1106,
+      1655
+    ]
+  ]
+}

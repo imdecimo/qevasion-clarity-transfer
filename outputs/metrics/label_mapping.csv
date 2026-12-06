@@ -1,0 +1,6 @@
+dataset,raw_label,unified_label
+QEvasion,Clear Reply,Clear Reply
+QEvasion,Ambivalent Reply,Ambivalent Reply
+QEvasion,Clear Non-Reply,Clear Non-Reply
+QNLI,entailment,Clear Reply
+QNLI,not_entailment,Clear Non-Reply

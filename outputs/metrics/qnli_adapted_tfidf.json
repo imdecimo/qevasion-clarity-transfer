@@ -1,0 +1,37 @@
+{
+  "name": "qnli_adapted_tfidf",
+  "n": 5463,
+  "labels": [
+    "entailment",
+    "not_entailment"
+  ],
+  "accuracy": 0.6168771737140765,
+  "macro_precision": 0.616831444142902,
+  "macro_recall": 0.6168305045077747,
+  "macro_f1": 0.6168309536527025,
+  "weighted_f1": 0.6168764033797203,
+  "per_class": {
+    "entailment": {
+      "precision": 0.6127360236949279,
+      "recall": 0.6125092524056255,
+      "f1": 0.6126226170645938,
+      "support": 2702
+    },
+    "not_entailment": {
+      "precision": 0.6209268645908762,
+      "recall": 0.6211517566099239,
+      "f1": 0.6210392902408112,
+      "support": 2761
+    }
+  },
+  "confusion_matrix": [
+    [
+      1655,
+      1047
+    ],
+    [
+      1046,
+      1715
+    ]
+  ]
+}

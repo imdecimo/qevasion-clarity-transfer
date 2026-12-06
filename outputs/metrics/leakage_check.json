@@ -1,0 +1,12 @@
+{
+  "train_titles": 175,
+  "test_titles": 0,
+  "shared_titles": 0,
+  "shared_title_examples": [],
+  "test_rows_with_seen_title": 0,
+  "test_rows_with_seen_title_ratio": 0.0,
+  "shared_presidents": 0,
+  "shared_president_examples": [],
+  "test_rows_with_seen_president_ratio": 0.0,
+  "exact_duplicate_qa_pairs": 0
+}

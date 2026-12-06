@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data, paper PDF and model caches are not redistributed
+data/raw/
+data/processed/
+data/embeddings/
+paper/
+outputs/models/
+outputs/logs/
+
+# Full-text predictions are kept locally; only sanitized ids/labels/probabilities are committed
+outputs/predictions/
+outputs/_verify_before/
+
+# Preview renders
+report/_preview_report/
+report/_preview_assignment/
+report/_preview_ppt/
+report/课堂展示_preview.pdf
+
+# Keep metrics, figures, sanitized predictions, documents
+!outputs/metrics/
+!outputs/figures/
+!outputs/predictions_public/
+!report/

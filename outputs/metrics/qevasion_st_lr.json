@@ -1,0 +1,51 @@
+{
+  "name": "qevasion_st_lr",
+  "n": 308,
+  "labels": [
+    "Clear Reply",
+    "Ambivalent Reply",
+    "Clear Non-Reply"
+  ],
+  "accuracy": 0.512987012987013,
+  "macro_precision": 0.4264200124494242,
+  "macro_recall": 0.4653132141069689,
+  "macro_f1": 0.42409755821520534,
+  "weighted_f1": 0.5403815189987841,
+  "per_class": {
+    "Clear Reply": {
+      "precision": 0.3445378151260504,
+      "recall": 0.5189873417721519,
+      "f1": 0.41414141414141414,
+      "support": 79
+    },
+    "Ambivalent Reply": {
+      "precision": 0.7569444444444444,
+      "recall": 0.529126213592233,
+      "f1": 0.6228571428571429,
+      "support": 206
+    },
+    "Clear Non-Reply": {
+      "precision": 0.17777777777777778,
+      "recall": 0.34782608695652173,
+      "f1": 0.23529411764705882,
+      "support": 23
+    }
+  },
+  "confusion_matrix": [
+    [
+      41,
+      29,
+      9
+    ],
+    [
+      69,
+      109,
+      28
+    ],
+    [
+      9,
+      6,
+      8
+    ]
+  ]
+}

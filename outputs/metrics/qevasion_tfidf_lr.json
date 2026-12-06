@@ -1,0 +1,51 @@
+{
+  "name": "qevasion_tfidf_lr",
+  "n": 308,
+  "labels": [
+    "Clear Reply",
+    "Ambivalent Reply",
+    "Clear Non-Reply"
+  ],
+  "accuracy": 0.5551948051948052,
+  "macro_precision": 0.41992229600071496,
+  "macro_recall": 0.4806190366780479,
+  "macro_f1": 0.4344203944203944,
+  "weighted_f1": 0.5634922508948482,
+  "per_class": {
+    "Clear Reply": {
+      "precision": 0.2676056338028169,
+      "recall": 0.24050632911392406,
+      "f1": 0.25333333333333335,
+      "support": 79
+    },
+    "Ambivalent Reply": {
+      "precision": 0.7368421052631579,
+      "recall": 0.6796116504854369,
+      "f1": 0.7070707070707071,
+      "support": 206
+    },
+    "Clear Non-Reply": {
+      "precision": 0.2553191489361702,
+      "recall": 0.5217391304347826,
+      "f1": 0.34285714285714286,
+      "support": 23
+    }
+  },
+  "confusion_matrix": [
+    [
+      19,
+      46,
+      14
+    ],
+    [
+      45,
+      140,
+      21
+    ],
+    [
+      7,
+      4,
+      12
+    ]
+  ]
+}

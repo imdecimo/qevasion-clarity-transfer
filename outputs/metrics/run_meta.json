@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-06 13:56:08",
+  "python": "3.13.0",
+  "platform": "win32",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.9.1",
+  "datasets": "5.2.0",
+  "transformers": "5.26.0",
+  "torch": "2.15.0+cpu",
+  "sentence_transformers": "6.3.0",
+  "cuda_available": false,
+  "cuda_device": null,
+  "processed_files": [
+    "qevasion_test.csv",
+    "qevasion_train.csv",
+    "qnli_train.csv",
+    "qnli_validation.csv"
+  ]
+}

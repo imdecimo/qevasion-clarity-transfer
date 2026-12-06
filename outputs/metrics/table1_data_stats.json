@@ -1,0 +1,46 @@
+[
+  {
+    "split": "QEvasion train",
+    "n": 3448,
+    "missing_question": 0,
+    "missing_answer": 0,
+    "avg_question_len": 84.28161252900232,
+    "median_question_len": 73.5,
+    "avg_answer_len": 1663.320475638051,
+    "median_answer_len": 1155.5,
+    "p95_answer_len": 5025.0
+  },
+  {
+    "split": "QEvasion test",
+    "n": 308,
+    "missing_question": 0,
+    "missing_answer": 0,
+    "avg_question_len": 88.36688311688312,
+    "median_question_len": 77.5,
+    "avg_answer_len": 1856.2532467532467,
+    "median_answer_len": 1644.5,
+    "p95_answer_len": 4574.0
+  },
+  {
+    "split": "QNLI train",
+    "n": 104743,
+    "missing_question": 0,
+    "missing_answer": 0,
+    "avg_question_len": 58.53609310407378,
+    "median_question_len": 56.0,
+    "avg_answer_len": 165.63137393429633,
+    "median_answer_len": 152.0,
+    "p95_answer_len": 311.0
+  },
+  {
+    "split": "QNLI validation",
+    "n": 5463,
+    "missing_question": 0,
+    "missing_answer": 0,
+    "avg_question_len": 58.93465129049972,
+    "median_question_len": 56.0,
+    "avg_answer_len": 171.20885960095185,
+    "median_answer_len": 154.0,
+    "p95_answer_len": 334.0
+  }
+]

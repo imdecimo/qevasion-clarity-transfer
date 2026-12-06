@@ -1,0 +1,51 @@
+{
+  "name": "qevasion_majority",
+  "n": 308,
+  "labels": [
+    "Clear Reply",
+    "Ambivalent Reply",
+    "Clear Non-Reply"
+  ],
+  "accuracy": 0.6688311688311688,
+  "macro_precision": 0.22294372294372292,
+  "macro_recall": 0.3333333333333333,
+  "macro_f1": 0.26718547341115434,
+  "weighted_f1": 0.5361059174288746,
+  "per_class": {
+    "Clear Reply": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 79
+    },
+    "Ambivalent Reply": {
+      "precision": 0.6688311688311688,
+      "recall": 1.0,
+      "f1": 0.8015564202334631,
+      "support": 206
+    },
+    "Clear Non-Reply": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 23
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      79,
+      0
+    ],
+    [
+      0,
+      206,
+      0
+    ],
+    [
+      0,
+      23,
+      0
+    ]
+  ]
+}
