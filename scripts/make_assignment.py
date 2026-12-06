@@ -50,6 +50,7 @@ def main() -> None:
     eff = pd.read_csv(METRIC_DIR / "efficiency_summary.csv")
     transfer = load_json("transfer_summary.json")
     qev = load_json("qevasion_summary.json")
+    st_metrics = load_json("qevasion_st_lr.json")
     leakage = load_json("leakage_check.json")
 
     majority = table3[table3["model"] == "qevasion_majority"].iloc[0]
@@ -459,6 +460,18 @@ def main() -> None:
         font_size=9,
     )
     add_caption(doc, "表 5  最优模型（TF-IDF + LR）类别级结果")
+    add_para(
+        doc,
+        f"类别级结果还揭示了一个容易被总体分数掩盖的现象：MiniLM 在 Clear Reply 上的 F1 为 "
+        f"{st_metrics['per_class']['Clear Reply']['f1']:.3f}，高于 TF-IDF 的 "
+        f"{table4[table4.label=='Clear Reply'].f1.iloc[0]:.3f}；但在 Ambivalent Reply 上只有 "
+        f"{st_metrics['per_class']['Ambivalent Reply']['f1']:.3f}，低于 TF-IDF 的 "
+        f"{table4[table4.label=='Ambivalent Reply'].f1.iloc[0]:.3f}，Clear Non-Reply 也从 "
+        f"{table4[table4.label=='Clear Non-Reply'].f1.iloc[0]:.3f} 降到 "
+        f"{st_metrics['per_class']['Clear Non-Reply']['f1']:.3f}。"
+        "这说明预训练表示并非全面更好，而是把决策重心从多数类转向了明确回答；"
+        "在类别不均衡的任务上，只看总体 Macro-F1 仍可能掩盖类别间的此消彼长，必须结合类别级指标。"
+    )
 
     add_picture(doc, FIG_DIR / "confusion_qevasion_tfidf_lr.png", width_cm=10.5)
     add_caption(

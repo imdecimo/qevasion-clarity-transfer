@@ -699,6 +699,16 @@ def main() -> None:
         size=12.5,
         spacing=5,
     )
+    add_textbox(
+        s,
+        7.05,
+        5.65,
+        5.7,
+        0.4,
+        "工具：PyTorch · scikit-learn · HuggingFace datasets / transformers",
+        size=11,
+        color=GRAY,
+    )
     add_footer(s)
     add_notes(
         s,
@@ -751,17 +761,18 @@ def main() -> None:
             "长回答 + 类别不均衡，使 Accuracy 不可靠，必须看 Macro-F1。",
             "标注主观性强，Ambivalent 的边界需要更细的标注指南。",
             "官方测试集缺少来源元数据，来源泄漏难以完全排除。",
+            "潜在改进：分块编码、层级多任务、少样本迁移。",
         ],
         size=11.5,
-        spacing=6,
+        spacing=5,
     )
-    add_textbox(s, 0.55, 4.25, 6.1, 0.4, "我的大作业：QNLI 迁移 + 数据效率", size=15, bold=True, color=NAVY)
+    add_textbox(s, 0.55, 4.55, 6.1, 0.4, "我的大作业：QNLI 迁移 + 数据效率", size=15, bold=True, color=NAVY)
     add_bullets(
         s,
         0.55,
-        4.65,
+        4.95,
         6.0,
-        2.2,
+        1.9,
         [
             "RQ1：QEvasion 上三个基线谁更强、难在哪类？",
             "RQ2：直接迁移 vs 适配后训练，差距多大？",

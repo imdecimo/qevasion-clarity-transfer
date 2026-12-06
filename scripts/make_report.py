@@ -84,6 +84,7 @@ def main() -> None:
     table4 = pd.read_csv(METRIC_DIR / "table4_best_class_level.csv")
     leakage = load_json("leakage_check.json")
     qev = load_json("qevasion_summary.json")
+    st_metrics = load_json("qevasion_st_lr.json")
     transfer = load_json("transfer_summary.json")
     table7 = pd.read_csv(METRIC_DIR / "table7_transfer.csv")
     pred = pd.read_csv(
@@ -545,6 +546,15 @@ def main() -> None:
         "而 QEvasion 回答平均 1,663 个字符、95 分位超过 5,000 个字符，大量回答被截断；TF-IDF 使用全文，"
         "反而保留了更多拒答/回避线索。这个结果说明：在长文本、强篇章结构的任务上，冻结句向量必须配合分块、"
         "长上下文编码器或句对微调，否则预训练表示的优势会被截断抵消。"
+    )
+    add_para(
+        doc,
+        f"从类别级看，预训练表示的收益并不均匀：MiniLM 把 Clear Reply 的 F1 从 {table4[table4.label=='Clear Reply'].f1.iloc[0]:.3f} "
+        f"提升到 {st_metrics['per_class']['Clear Reply']['f1']:.3f}，但 Ambivalent Reply 从 "
+        f"{table4[table4.label=='Ambivalent Reply'].f1.iloc[0]:.3f} 降到 {st_metrics['per_class']['Ambivalent Reply']['f1']:.3f}，"
+        f"Clear Non-Reply 从 {table4[table4.label=='Clear Non-Reply'].f1.iloc[0]:.3f} 降到 "
+        f"{st_metrics['per_class']['Clear Non-Reply']['f1']:.3f}。这说明句向量更能识别“明确回答”，"
+        "但对长而模糊的回答不够敏感，整体 Macro-F1 反而略低。"
     )
     add_para(
         doc,
