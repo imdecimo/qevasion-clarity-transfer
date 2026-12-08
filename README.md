@@ -101,7 +101,8 @@ report/             实验报告、大作业、课堂展示
 
 - `report/实验报告_对话问答回避检测与跨场景迁移分析.docx`
 - `report/期末大作业_回答清晰度检测的跨场景迁移与数据效率.docx`
-- `report/课堂展示_QEvasion论文介绍.pptx`
+- `report/课堂展示_QEvasion论文介绍.pptx`（备注含逐字稿）
+- `report/课堂展示_逐字稿.docx`
 - `report/课堂展示_讲稿.md`
 - `学习指南.md`
 
