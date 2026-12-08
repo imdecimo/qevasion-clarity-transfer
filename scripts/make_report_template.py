@@ -244,11 +244,17 @@ def main() -> None:
             ]
         )
     rows.append(["预训练模型+改进", "—", "—", "—", "—", "未做 BERT 微调"])
-    fill_table(t3, rows, size=9)
-    # The last template row is a placeholder for the transfer model; it is
-    # covered by Table 7 and would otherwise become an orphan row on a new page.
-    last_tr = t3.rows[-1]._tr
-    last_tr.getparent().remove(last_tr)
+    rows.append(
+        [
+            "迁移数据模型（QNLI）",
+            f"{qnli_st['accuracy']:.4f}",
+            f"{qnli_st['macro_precision']:.4f}",
+            f"{qnli_st['macro_recall']:.4f}",
+            f"{qnli_st['macro_f1']:.4f}",
+            "MiniLM 适配后，二分类",
+        ]
+    )
+    fill_table(t3, rows, size=8)
     protect_table(t3)
 
     # ---------- 表4 ----------
