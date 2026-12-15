@@ -95,11 +95,16 @@ def make_code_para(doc: Document, text: str):
     return p._p
 
 
-def make_caption_para(doc: Document, text: str):
+def make_caption_para(doc: Document, text: str, above_table: bool = False):
     p = doc.add_paragraph(style="Normal")
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(1)
-    p.paragraph_format.space_after = Pt(4)
+    if above_table:
+        p.paragraph_format.keep_with_next = True
+        p.paragraph_format.space_before = Pt(4)
+        p.paragraph_format.space_after = Pt(2)
+    else:
+        p.paragraph_format.space_before = Pt(1)
+        p.paragraph_format.space_after = Pt(4)
     run = p.add_run(text)
     set_run_font(run, size=9, bold=False)
     return p._p
@@ -173,10 +178,10 @@ class SectionWriter:
         self._insert(make_code_para(self.doc, text))
 
     def table(self, caption: str, headers, rows, widths_cm, font_size=8.5, left_cols=None):
+        self._insert(make_caption_para(self.doc, caption, above_table=True))
         self._insert(make_table(
             self.doc, headers, rows, widths_cm, font_size=font_size, left_cols=left_cols
         ))
-        self._insert(make_caption_para(self.doc, caption))
 
     def figure(self, image: Path, caption: str, width_cm=14.5):
         self._insert(make_picture_para(self.doc, image, width_cm))
@@ -217,6 +222,7 @@ def main() -> None:
 
     # ---------- 原始模板封面字段 ----------
     info = doc.tables[0]
+    ref_table_el = doc.tables[1]._tbl
     ref_box = doc.tables[1].rows[0].cells[0]
     fill_cell_keep_style(info.rows[1].cells[1], "2025150052")
     set_run_font(info.rows[1].cells[1].paragraphs[0].runs[0], size=9, bold=False, eastasia="宋体")
@@ -721,9 +727,10 @@ def main() -> None:
     for i, ref in enumerate(refs):
         p = ref_paras[i]
         p.paragraph_format.first_line_indent = Pt(0)
-        p.paragraph_format.space_after = Pt(1)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.0
         run = p.add_run(f"[{i + 1}] {ref}")
-        set_run_font(run, size=9.5, bold=False)
+        set_run_font(run, size=9, bold=False)
     for p in ref_paras[len(refs):]:
         p._element.getparent().remove(p._element)
 
