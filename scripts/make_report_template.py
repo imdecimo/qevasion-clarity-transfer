@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -13,10 +14,11 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
+from docx.text.paragraph import Paragraph
 
 from src.utils import FIG_DIR, METRIC_DIR, ROOT
 
-TEMPLATE = ROOT / "report" / "template_build" / "实验报告_模板.docx"
+TEMPLATE = ROOT / "report" / "template_build" / "实验报告_原始模板.docx"
 OUT = ROOT / "report" / "实验报告_对话问答回避检测与跨场景迁移分析.docx"
 EA = "Noto Sans CJK SC"
 
@@ -40,6 +42,17 @@ def set_par_text(p, text, size=14, bold=True, ea="宋体", align=None):
         p.alignment = align
     run = p.add_run(text)
     set_run_font(run, size=size, bold=bold, ea=ea)
+
+
+def replace_par_text_keep_format(p, text):
+    """Replace paragraph text while keeping the template's existing run format."""
+    runs = p.runs
+    if not runs:
+        p.add_run(text)
+        return
+    runs[0].text = text
+    for r in runs[1:]:
+        r._element.getparent().remove(r._element)
 
 
 def set_cell(cell, text, size=9, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER):
@@ -136,10 +149,38 @@ def replace_figure(cell, prefix: str, image: Path, caption: str):
             pic_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             pic_p.paragraph_format.space_before = Pt(4)
             pic_p.add_run().add_picture(str(image), width=Cm(12.2))
-            set_par_text(p, caption, size=9, bold=False, ea=EA, align=WD_ALIGN_PARAGRAPH.CENTER)
+            replace_par_text_keep_format(p, caption)
             p.paragraph_format.space_after = Pt(6)
-            return
+            return p
     raise KeyError(f"figure placeholder not found: {prefix}")
+
+
+def insert_figure_after(cell, anchor, image: Path, caption: str, width_cm=12.2):
+    """Insert a picture and caption after ``anchor`` using the template's caption format."""
+    pic_p = cell.add_paragraph()
+    pic_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pic_p.paragraph_format.space_before = Pt(4)
+    pic_p.add_run().add_picture(str(image), width=Cm(width_cm))
+
+    cap_el = deepcopy(anchor._p)
+    runs = cap_el.findall(qn("w:r"))
+    if runs:
+        for r in runs[1:]:
+            cap_el.remove(r)
+        first = runs[0]
+        for child in list(first):
+            if child.tag in (qn("w:t"), qn("w:tab"), qn("w:br")):
+                first.remove(child)
+        t = OxmlElement("w:t")
+        t.set(qn("xml:space"), "preserve")
+        t.text = caption
+        first.append(t)
+    else:
+        raise RuntimeError("anchor caption paragraph has no run to copy formatting from")
+
+    anchor._p.addnext(cap_el)
+    anchor._p.addnext(pic_p._p)
+    return Paragraph(cap_el, anchor._parent)
 
 
 def main() -> None:
@@ -151,6 +192,7 @@ def main() -> None:
     table4 = pd.read_csv(METRIC_DIR / "table4_best_class_level.csv")
     table7 = pd.read_csv(METRIC_DIR / "table7_transfer.csv")
     qnli_st = json.load(open(METRIC_DIR / "qnli_adapted_st_lr.json", encoding="utf-8"))
+    meta = json.load(open(METRIC_DIR / "run_meta.json", encoding="utf-8"))
 
     doc = Document(str(TEMPLATE))
 
@@ -265,7 +307,7 @@ def main() -> None:
     rows.append(
         [
             "Macro Average",
-            len(pd.read_csv(ROOT / "outputs" / "predictions" / "qevasion_tfidf_lr_predictions.csv")),
+            len(pd.read_csv(ROOT / "outputs" / "predictions_public" / "qevasion_tfidf_lr_predictions.csv")),
             f"{table4.precision.mean():.4f}",
             f"{table4.recall.mean():.4f}",
             f"{table4.f1.mean():.4f}",
@@ -331,6 +373,14 @@ def main() -> None:
     protect_table(t7)
 
     # ---------- figures ----------
+    for p in cell_process.paragraphs:
+        if p.text.strip().startswith("请在此插入"):
+            replace_par_text_keep_format(
+                p,
+                "以下图1–图6 依次为标签分布、长度分布、细粒度回避标签分布、总统来源分布、混淆矩阵与关键运行结果汇总。"
+                "每张图下方给出编号、标题和不少于50字的解释。",
+            )
+            break
     replace_figure(
         cell_process,
         "图1",
@@ -345,12 +395,34 @@ def main() -> None:
         "图2  按清晰度标签分组的回答长度与问题长度箱线图（已隐藏离群点）。Ambivalent 回答中位数最长，"
         "Clear Non-Reply 最短；长度既可能是详细回答，也可能是回避，不能作为充分判别特征。",
     )
-    replace_figure(
+    fig3 = replace_figure(
         cell_process,
         "图3",
+        FIG_DIR / "fig4_evasion_distribution.png",
+        "图3  QEvasion 训练集九类细粒度 evasion_label 分布。Explicit、Dodging、Implicit 三类占多数，"
+        "Partial/half-answer、Clarification 等边界类别样本较少，说明细粒度标签存在明显长尾和不均衡。",
+    )
+    fig4 = insert_figure_after(
+        cell_process,
+        fig3,
+        FIG_DIR / "fig3_president_distribution.png",
+        "图4  QEvasion 训练集各总统的样本量分布。样本主要集中在 Trump、Obama 与 George W. Bush，Biden 较少，"
+        "来源群体明显不均衡；训练集内部按采访标题分组切分 dev，官方测试集缺少 title/president 元数据，无法完全排除跨 split 来源泄漏。",
+    )
+    fig5 = insert_figure_after(
+        cell_process,
+        fig4,
         FIG_DIR / "confusion_qevasion_tfidf_lr.png",
-        "图3  最佳模型（TF-IDF + 逻辑回归）在 QEvasion 测试集上的混淆矩阵。最大错误来源是 "
-        "Clear Reply 被判成 Ambivalent Reply，以及 Ambivalent Reply 被判成 Clear Non-Reply。",
+        "图5  最佳模型（TF-IDF + 逻辑回归）在 QEvasion 测试集上的混淆矩阵。最大错误来源是 "
+        "Clear Reply 被判成 Ambivalent Reply，以及 Ambivalent Reply 被判成 Clear Non-Reply，反映两类语用边界模糊。",
+    )
+    insert_figure_after(
+        cell_process,
+        fig5,
+        FIG_DIR / "fig6_run_summary.png",
+        "图6  关键运行结果汇总：QEvasion 测试集上多数类、TF-IDF+LR 与 MiniLM+LR 三个基线的 Accuracy、Macro-P、"
+        "Macro-R 和 Macro-F1。表中数值与 outputs/metrics/table3_qevasion_overall.csv 一致，用于复现核对。",
+        width_cm=12.5,
     )
 
     # ---------- 实验目的 ----------
@@ -388,35 +460,54 @@ def main() -> None:
     )
     add_para(
         cell_process,
-        "读取后打印的标签分布为：Ambivalent Reply 2,040 条、Clear Reply 1,052 条、Clear Non-Reply 356 条；"
+        "读取后终端打印的标签分布为：Ambivalent Reply 2,040 条、Clear Reply 1,052 条、Clear Non-Reply 356 条；"
         "空问题和空回答均为 0。数据清洗只去掉首尾空白，没有删除任何样本。",
         indent=False,
+    )
+    add_para(
+        cell_process,
+        f"数据版本与日期：本次实验于 {meta['time']} 通过 datasets {meta.get('datasets', '5.x')} 读取 HuggingFace 上的 "
+        f"QEvasion 与 QNLI；运行环境为 Python {meta.get('python', '3.13.0')}、scikit-learn {meta.get('sklearn', '1.x')}、"
+        f"NumPy {meta.get('numpy', '2.x')}，完整环境记录见 outputs/metrics/run_meta.json。",
     )
     add_para(cell_process, "【数据分布与长度分析】", bold=True, size=12, indent=False, before=6)
     add_para(
         cell_process,
         "图1 显示 QEvasion 的类别明显不均衡，Ambivalent 占 59.2%，Clear Non-Reply 仅占 10.3%；"
         "QNLI 两类基本平衡。图2 显示 Ambivalent 的回答中位数最长，Clear Non-Reply 最短，"
-        "说明回答长度既可能是详细回答，也可能是回避，只能作为辅助特征。",
+        "说明回答长度既可能是详细回答，也可能是回避，只能作为辅助特征。图3 显示九类细粒度 evasion_label "
+        "中 Explicit、Dodging、Implicit 占多数，而 Partial/half-answer、Clarification 等边界类别样本很少。"
+        "图4 显示训练集样本主要来自 Trump、Obama 与 George W. Bush，Biden 较少，总统来源极不均衡；训练集共 175 个采访标题，"
+        "本文按采访标题分组切出 15% 作为 dev（3,228/220 条，148/27 个采访组），以避免同一采访跨集合泄漏。",
     )
     add_para(cell_process, "【模型训练与结果】", bold=True, size=12, indent=False, before=6)
     add_para(
         cell_process,
         "TF-IDF 基线在 dev 上比较了 unigram 与 unigram+bigram、C={0.25,1,4}，最终选择 C=0.25、unigram，"
         "dev Macro-F1 为 0.434；MiniLM 基线使用 384 维句向量，拼接 [a,b,|a-b|,a*b] 形成 1,536 维特征，"
-        "dev 上选择 C=4，dev Macro-F1 为 0.516。所有模型使用相同的训练/测试划分、标签顺序和预测文件格式。",
+        "dev 上选择 C=4，dev Macro-F1 为 0.516。两条基线的逻辑回归均使用 class_weight='balanced'，"
+        "TF-IDF 的 max_iter=3000、MiniLM 的 max_iter=5000；表2 中学习率/训练轮数填“—”是因为逻辑回归采用 "
+        "lbfgs 求解，不涉及学习率和 epoch。所有模型使用相同的训练/测试划分、标签顺序和预测文件格式。",
     )
     add_para(
         cell_process,
         "在 CPU 环境下，TF-IDF 的 6 组超参数搜索和最终训练约 40 秒；MiniLM 编码 QEvasion 训练集和测试集"
         "约 45 秒；完整基线脚本约 80 秒。训练过程中没有出现数值不稳定或内存不足。",
     )
+    add_para(
+        cell_process,
+        f"关键训练日志摘录（outputs/logs/baselines.log）：TF-IDF best: C={qev['best_tfidf']['C']}, "
+        f"ngram={tuple(qev['best_tfidf']['ngram_range'])}, dev macro-F1={qev['best_tfidf']['dev_macro_f1']:.4f}；"
+        f"ST+LR best: C={qev['best_st_lr']['C']}, dev macro-F1={qev['best_st_lr']['dev_macro_f1']:.4f}；"
+        f"best model: qevasion_tfidf_lr (macro-F1={qev['results'][1]['macro_f1']:.4f})。",
+    )
     add_para(cell_process, "【复现验证】", bold=True, size=12, indent=False, before=6)
     add_para(
         cell_process,
         "完整流程可用 `python scripts/run_all.py` 从头运行。本文在相同环境下重新运行了一次完整流程，"
-        "表3、表4、表7 和数据效率实验的所有指标与第一次完全一致；指标、预测和图表分别写入 "
-        "outputs/metrics、outputs/predictions 和 outputs/figures。",
+        "表3、表4、表7 和数据效率实验的所有指标与第一次完全一致；指标、脱敏逐样本预测和图表分别写入 "
+        "outputs/metrics、outputs/predictions_public 和 outputs/figures，含原文的完整预测保存在本地 "
+        "outputs/predictions/（不提交仓库）。",
         indent=False,
     )
 

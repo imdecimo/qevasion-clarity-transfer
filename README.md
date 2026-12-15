@@ -52,13 +52,12 @@ python scripts/run_efficiency.py
 ## 目录
 
 ```
-configs/            固定参数
-src/                数据、特征、模型、评估
+src/                数据、特征、模型、评估（超参数与随机种子见 src/baselines.py、src/utils.py）
 scripts/            可执行入口
 data/               原始数据与缓存（不提交）
 outputs/
   metrics/          指标 JSON / CSV
-  predictions/      逐样本预测
+  predictions_public/  脱敏逐样本预测（sample_id、gold、pred、类别概率）
   figures/          图表
 report/             实验报告、大作业、课堂展示
 ```
@@ -70,6 +69,7 @@ report/             实验报告、大作业、课堂展示
 - QNLI 使用官方 train/validation；validation 当测试集（GLUE test 无标签）
 - 主指标 Macro-F1，同时报告 Accuracy、类别级 P/R/F1 和混淆矩阵
 - 指标、预测、图表均由脚本生成，报告中的数字直接读取 `outputs/metrics/`
+- 含原文的完整预测写入本地 `outputs/predictions/`（不提交仓库）；仓库只提交 `outputs/predictions_public/` 中的脱敏预测
 
 ## 结果
 
