@@ -213,6 +213,13 @@ def main() -> None:
     for i in (15, 16, 17):
         p15.runs[i].text = ""
 
+    for p in doc.paragraphs:
+        if "实验报告提交时间" in p.text:
+            for run in p.runs:
+                if run.text == "30":
+                    run.text = "15"
+            break
+
     # ---------- section cells ----------
     top = doc.tables[0]
     cell_goal = top.rows[0].cells[0]
